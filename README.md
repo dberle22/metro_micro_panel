@@ -6,13 +6,16 @@ economics and affordability measures for 2012–2024.
 
 ## Release status
 
-The repository is the public documentation and code home for the first release. `v2026.1` is an
-immutable Zenodo dataset record with ZSTD Parquet files, a bundled DuckDB database,
-`manifest.json`, and `coverage_report.md`.
+This repository is the public documentation and code home for the panel. The current version,
+`v2026.2`, is an immutable Zenodo dataset record with ZSTD Parquet files, a bundled DuckDB
+database, `manifest.json`, and `coverage_report.md`. It carries all 13 ACS industry sector
+shares; see the [changelog](CHANGELOG.md) for what changed from `v2026.1`.
 
-[Download v2026.1 from Zenodo](https://zenodo.org/records/23020706) ·
-[Version DOI](https://doi.org/10.5281/zenodo.23020706) ·
-[Concept DOI](https://doi.org/10.5281/zenodo.23020705)
+[Download v2026.2 from Zenodo](https://zenodo.org/records/25484415) ·
+[Version DOI](https://doi.org/10.5281/zenodo.25484415) ·
+[Concept DOI (all versions)](https://doi.org/10.5281/zenodo.23020705)
+
+[v2026.1](https://zenodo.org/records/23020706) remains available unchanged.
 
 ## Tables
 
@@ -27,7 +30,7 @@ immutable Zenodo dataset record with ZSTD Parquet files, a bundled DuckDB databa
 Download the versioned Zenodo release assets to one directory, then verify them before analysis:
 
 ```sh
-python3 scripts/verify_release.py --release-dir path/to/v2026.1
+python3 scripts/verify_release.py --release-dir path/to/v2026.2
 ```
 
 Open the bundled DuckDB file with DuckDB, or query the Parquet files directly. Examples in
@@ -43,6 +46,9 @@ published release directory or an HTTP location supplied by a future distributio
 - BEA GDP sector shares have uneven coverage. In particular, professional GDP share is available
   for 334–471 CBSAs per year, and education/health GDP share for 671–801. Check field coverage
   before analysis.
+- Española, NM (CBSA `21580`) has NULL ACS income and industry fields for 2018, because Census
+  suppressed those estimates for Rio Arriba County ([ACS errata note 125](https://www.census.gov/programs-surveys/acs/technical-documentation/errata/125.html)). v2026.1
+  published the same cells as NaN, with `acs_ind_total_emp` as 0; treat them as missing there.
 - HUD FMR source periods are fiscal years. All optional-field null counts appear in the versioned
   `coverage_report.md`.
 
@@ -55,8 +61,8 @@ Read [Methodology](METHODOLOGY.md), the [table references](docs/),
 Release artifacts and documentation are licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); code is MIT licensed. Cite:
 
-> Berle, Dan. *Patterns in Place: Metro & Micro Panel*, v2026.1. Patterns in Place.
-> https://doi.org/10.5281/zenodo.23020706
+> Berle, Dan. *Patterns in Place: Metro & Micro Panel*, v2026.2. Patterns in Place.
+> https://doi.org/10.5281/zenodo.25484415
 
 For the dataset as a whole across versions, cite the concept DOI
 https://doi.org/10.5281/zenodo.23020705.
