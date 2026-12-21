@@ -26,7 +26,7 @@ behavior. The [Changelog](CHANGELOG.md) records any public-contract change.
 After downloading all artifacts from a versioned Zenodo record into one directory, run:
 
 ```sh
-python3 scripts/verify_release.py --release-dir path/to/v2026.1
+python3 scripts/verify_release.py --release-dir path/to/v2026.2
 ```
 
 The verifier checks every Parquet and DuckDB SHA-256 hash, each table's ordered schema, and its
@@ -38,3 +38,9 @@ it does not reproduce the private source pipeline.
 Published releases are immutable. A correction or refresh is a new version with its own assets,
 manifest, coverage report, changelog entry, and Zenodo DOI version record. No upstream revision
 silently changes an existing release.
+
+Before a new version is published, its candidate is compared with the previous version: schema,
+per-column coverage by year, and every value in the columns both versions publish. The maintainer
+reviews that comparison and the changelog entry and approves the version explicitly. An automated
+check then confirms that the version name agrees everywhere it is written and that the files to
+upload are the approved build, before anything goes to Zenodo.
